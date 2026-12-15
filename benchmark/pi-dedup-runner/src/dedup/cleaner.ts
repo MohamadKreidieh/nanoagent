@@ -250,19 +250,23 @@ export class Cleaner {
     }
     if (eligible) {
       const lines = this.filler ? transcript(terminal(raw)) ?? terminal(raw) : rawLines(raw);
-      if (this.filler) stats.filler_removed_est = est(raw) - est(lines.map((line) => line.text).join("\n"));
+      const found: Stats = {...stats, near_jaccard: []};
+      if (this.filler) found.filler_removed_est = est(raw) - est(lines.map((line) => line.text).join("\n"));
       const list = units(lines);
-      const body = this.render(this.repeats ? this.encode(list, stats) : [{verbatim: list}], lines, stats);
+      const body = this.render(this.repeats ? this.encode(list, found) : [{verbatim: list}], lines, found);
       if (this.repeats) verify(ref, body, list, this.sources);
-      const text = body !== raw
-        ? `[${ref} shortened by context-dedup; recall("${ref}") returns it in full]\n${body}`
-        : this.repeats && PARAMETERS.label_results ? `[${ref}]\n${body}` : body;
+      // Cleaning is sent only when it is shorter with its header; else the result goes as it is (its statistics
+      // count nothing removed) and later references point to its raw lines.
+      const shortened = `[${ref} shortened by context-dedup; recall("${ref}") returns it in full]\n${body}`;
+      const sent = body !== raw && est(shortened) < est(raw);
+      if (sent) Object.assign(stats, found);
+      const text = sent ? shortened : this.repeats && PARAMETERS.label_results ? `[${ref}]\n${raw}` : raw;
       if (text !== raw) {
         const images = message.content.filter((part): part is ImageContent => part.type === "image");
         this.shown.set(message.toolCallId, {...message, content: [{type: "text", text}, ...images]});
       }
       stats.shown_est = est(text);
-      if (this.repeats) this.index(ref, ` (${label(call.name, call.arguments)})`, list);
+      if (this.repeats) this.index(ref, ` (${label(call.name, call.arguments)})`, sent ? list : units(rawLines(raw)));
     } else if (this.repeats && !recall) {
       this.index(ref, ` (${label(call.name, call.arguments)})`, units(rawLines(raw)));
     }

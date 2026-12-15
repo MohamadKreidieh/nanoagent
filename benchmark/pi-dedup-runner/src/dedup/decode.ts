@@ -1,13 +1,14 @@
 import type {Source} from "./cleaner.js";
 import {indentation, matchKey, position, range, type Unit} from "./text.js";
 
-const SAME = /^\[same as (.+)\]$/;
-const LIKE = /^\[like (.+), except:$/;
+const SAME = /^\[same as (.+)\]$/s;
+const LIKE = /^\[like (.+), except:$/s;
 const REPEATED = /^\[previous line repeated (\d+) more times?\]$/;
+// The body is split at \n, so a line's text may still hold \r or another terminator: the patterns take any character (s).
 const POSITION = String.raw`(lines? \d+(?:-\d+)?(?: sentence \d+)?)`;
-const AFTER = new RegExp(String.raw`^ after ${POSITION}, new: (.*)$`);
-const MISSING = new RegExp(String.raw`^ ${POSITION} missing here: (.*)$`);
-const CHANGED = new RegExp(String.raw`^ ${POSITION}: (.*)$`);
+const AFTER = new RegExp(String.raw`^ after ${POSITION}, new: (.*)$`, "s");
+const MISSING = new RegExp(String.raw`^ ${POSITION} missing here: (.*)$`, "s");
+const CHANGED = new RegExp(String.raw`^ ${POSITION}: (.*)$`, "s");
 
 /** What decoded and original text are compared by: a match key's sentences, so a long line split into sentence
  * units compares the same as the whole line shown verbatim. */
