@@ -6,7 +6,9 @@ export const PARAMETERS = {
   // Lines per exact-match window (R1).
   k: 3,
   // The smallest stretch worth replacing with a reference (R1, R2).
-  min_run_tokens: 40,
+  min_run_tokens: 60,
+  // Two blocks on one source merge into one across at most this many lines shown as they are, and of the source's.
+  merge_gap_lines: 3,
   // Content-defined chunking (R2): a chunk ends after a line whose key hash is 0 mod M once it has
   // chunk_min_lines, or at chunk_max_lines, or at chunk_max_tokens.
   chunk_min_lines: 4,

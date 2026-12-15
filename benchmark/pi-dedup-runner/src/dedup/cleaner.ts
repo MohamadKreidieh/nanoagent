@@ -4,7 +4,7 @@ import {appendFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {type Mode, PARAMETERS} from "./config.js";
 import {verify} from "./decode.js";
-import {diff, wordDiff, wordJaccard} from "./diff.js";
+import {diff, type Op, wordDiff, wordJaccard} from "./diff.js";
 import {terminal, transcript} from "./filler.js";
 import {est, indentation, type Line, murmur3, position, range, rawLines, trivial, type Unit, units, words} from "./text.js";
 
@@ -62,8 +62,9 @@ class MinHashLsh implements CandidateSource {
   }
 }
 
-/** A piece of a cleaned result: units shown as they are, or a reference block standing for `covered`. */
-type Piece = {verbatim: Unit[]} | {block: string; covered: Unit[]} | {near: Near; covered: Unit[]};
+/** A piece of a cleaned result: units shown as they are, or a reference block standing for `covered` (an exact
+ * reference is a block listing no difference). */
+type Piece = {verbatim: Unit[]} | {near: Near; covered: Unit[]};
 
 interface Near {
   source: Source;
@@ -138,11 +139,64 @@ function reference(source: Source, first: number, last: number): string {
   return `${source.name ? `${source.name} ` : ""}${range(source.units[first], source.units[last])}${source.suffix}`;
 }
 
+function clip(text: string, length: number): string {
+  return text.length > length ? `${text.slice(0, length - 3)}...` : text;
+}
+
+/** A bash command's first line without what only sets it up: leading `cd <dir> &&` or `cd <dir>;` steps and
+ * variable assignments. */
+function command(text: string): string {
+  let rest = text.split("\n")[0].trim();
+  for (;;) {
+    const next = rest
+      .replace(/^cd(?:\s+(?:"[^"]*"|'[^']*'|[^\s;&]+))?\s*(?:&&|;)\s*/, "")
+      .replace(/^(?:[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|[^\s;&]*)\s+)+/, "");
+    if (next === rest) return rest;
+    rest = next;
+  }
+}
+
 /** A result's label: its tool and what it acted on. */
 function label(tool: string, args: Record<string, unknown>): string {
-  const what = ["read", "edit", "write"].includes(tool) ? String(args.path ?? "") : tool === "bash" ? String(args.command ?? "").split("\n")[0] : JSON.stringify(args).slice(0, 60);
-  const text = `${tool}: ${what}`;
-  return text.length > 70 ? `${text.slice(0, 67)}...` : text;
+  if (tool === "bash") return `bash: ${clip(command(String(args.command ?? "")), 50)}`;
+  const what = ["read", "edit", "write"].includes(tool) ? String(args.path ?? "") : JSON.stringify(args).slice(0, 60);
+  return clip(`${tool}: ${what}`, 70);
+}
+
+/** The except lines for an edit script from `old` (a source's units) to `now`: each changed stretch as word diffs
+ * (lines of one indentation and alike), missing lines and new lines, placed by the source's line positions;
+ * `before` is the source unit before `old`'s first. */
+function changes(old: Unit[], now: Unit[], ops: Op[], before: Unit): string[] {
+  const except: string[] = [];
+  for (let at = 0; at < ops.length; ) {
+    const op = ops[at];
+    if (op.kind === "same") {
+      before = old[op.i];
+      at++;
+      continue;
+    }
+    const removed: Unit[] = [];
+    const added: Unit[] = [];
+    for (; at < ops.length && ops[at].kind !== "same"; at++) {
+      const step = ops[at];
+      if (step.kind === "del") removed.push(old[step.i]);
+      else if (step.kind === "ins") added.push(now[step.j]);
+    }
+    removed.forEach((gone, index) => {
+      const line = added[index];
+      // A word diff only between lines of one indentation: a re-indented line is written out whole.
+      const indent = indentation(gone.key);
+      if (line && indent === indentation(line.key) && wordJaccard(gone.key.trimStart(), line.key.trimStart()) >= 0.5) {
+        except.push(` ${position(gone)}: ${indent}${wordDiff(gone.key.trimStart(), line.key.trimStart())}`);
+      } else {
+        except.push(` ${position(gone)} missing here: ${gone.text}`);
+        if (line) except.push(` after ${position(gone)}, new: ${line.text}`);
+      }
+    });
+    const anchor = removed.at(-1) ?? before;
+    for (const line of added.slice(removed.length)) except.push(` after ${position(anchor)}, new: ${line.text}`);
+  }
+  return except;
 }
 
 /** The string arguments of a tool call long enough to be pointed to, each with the name of its nearest key. */
@@ -257,7 +311,7 @@ export class Cleaner {
       if (this.repeats) verify(ref, body, list, this.sources);
       // Cleaning is sent only when it is shorter with its header; else the result goes as it is (its statistics
       // count nothing removed) and later references point to its raw lines.
-      const shortened = `[${ref} shortened by context-dedup; recall("${ref}") returns it in full]\n${body}`;
+      const shortened = `[${ref} shortened by context-dedup: references are exact copies, a like block lists every change; recall("${ref}") only if you need the literal text]\n${body}`;
       const sent = body !== raw && est(shortened) < est(raw);
       if (sent) Object.assign(stats, found);
       const text = sent ? shortened : this.repeats && PARAMETERS.label_results ? `[${ref}]\n${raw}` : raw;
@@ -285,7 +339,7 @@ export class Cleaner {
     const pieces: Piece[] = [];
     let pending: Unit[] = [];
     const flush = () => {
-      if (pending.length) pieces.push(...this.near(pending, stats));
+      if (pending.length) pieces.push(...this.near(pending));
       pending = [];
     };
     let indexed = 0;
@@ -305,14 +359,74 @@ export class Cleaner {
         continue;
       }
       flush();
-      const covered = list.slice(i, i + run.length);
-      pieces.push({block: `[same as ${reference(run.source, run.at, run.at + run.length - 1)}]`, covered});
-      stats.exact_runs++;
-      stats.exact_lines += new Set(covered.map((unit) => unit.line)).size;
+      pieces.push({near: {source: run.source, start: run.at, end: run.at + run.length - 1, except: [], jaccard: 1}, covered: list.slice(i, i + run.length)});
       i += run.length;
     }
     flush();
-    return pieces;
+    const merged = this.merge(pieces);
+    for (const piece of merged) {
+      if (!("near" in piece)) continue;
+      const lines = new Set(piece.covered.map((unit) => unit.line)).size;
+      if (piece.near.except.length) {
+        stats.near_blocks++;
+        stats.near_lines += lines;
+        stats.near_jaccard.push(Math.round(piece.near.jaccard * 1000) / 1000);
+      } else {
+        stats.exact_runs++;
+        stats.exact_lines += lines;
+      }
+    }
+    return merged;
+  }
+
+  /** Fewer, longer blocks: two blocks on one source, the second further on in it, separated by at most
+   * merge_gap_lines lines shown as they are and skipping at most merge_gap_lines of the source's lines, become one
+   * block listing those lines as changes. */
+  private merge(pieces: Piece[]): Piece[] {
+    const flat: Piece[] = [];
+    for (const piece of pieces) {
+      const last = flat.at(-1);
+      if (last && "verbatim" in last && "verbatim" in piece) flat[flat.length - 1] = {verbatim: [...last.verbatim, ...piece.verbatim]};
+      else flat.push(piece);
+    }
+    const out: Piece[] = [];
+    for (let i = 0; i < flat.length; i++) {
+      const piece = flat[i];
+      const last = out.at(-1);
+      const next = flat[i + 1];
+      if (last && "near" in last) {
+        if ("near" in piece) {
+          const joined = this.join(last, [], piece);
+          if (joined) {
+            out[out.length - 1] = joined;
+            continue;
+          }
+        } else if (next && "near" in next) {
+          const joined = this.join(last, piece.verbatim, next);
+          if (joined) {
+            out[out.length - 1] = joined;
+            i++;
+            continue;
+          }
+        }
+      }
+      out.push(piece);
+    }
+    return out;
+  }
+
+  private join(first: {near: Near; covered: Unit[]}, gap: Unit[], second: {near: Near; covered: Unit[]}): {near: Near; covered: Unit[]} | null {
+    const {source} = first.near;
+    const skipped = second.near.start - first.near.end - 1;
+    if (second.near.source !== source || skipped < 0 || skipped > PARAMETERS.merge_gap_lines) return null;
+    if (new Set(gap.map((unit) => unit.line)).size > PARAMETERS.merge_gap_lines) return null;
+    const old = source.units.slice(first.near.end + 1, second.near.start);
+    const ops = diff(old.map((unit) => unit.key), gap.map((unit) => unit.key));
+    const near: Near = {
+      source, start: first.near.start, end: second.near.end, jaccard: Math.min(first.near.jaccard, second.near.jaccard),
+      except: [...first.near.except, ...changes(old, gap, ops, source.units[first.near.end]), ...second.near.except],
+    };
+    return {near, covered: [...first.covered, ...gap, ...second.covered]};
   }
 
   /** R1: the longest run starting at i that some source holds exactly (by match keys), at least k lines and
@@ -334,7 +448,7 @@ export class Cleaner {
 
   /** R2: a stretch R1 left, chunk by chunk, each replaced by an earlier chunk it nearly repeats and the exact
    * differences, when that is short enough. */
-  private near(stretch: Unit[], stats: Stats): Piece[] {
+  private near(stretch: Unit[]): Piece[] {
     if (est(joined(stretch)) < PARAMETERS.min_run_tokens) return [{verbatim: stretch}];
     const pieces: Piece[] = [];
     for (const [start, end] of chunks(stretch, 0, stretch.length)) {
@@ -347,26 +461,7 @@ export class Cleaner {
       }
       pieces.push(...(best ? this.diffed(part, best.chunk, best.jaccard) : [{verbatim: part}]));
     }
-    // Adjacent blocks pointing to contiguous lines of one source become one.
-    const merged: Piece[] = [];
-    for (const piece of pieces) {
-      const last = merged.at(-1);
-      if (last && "near" in last && "near" in piece && last.near.source === piece.near.source && last.near.end + 1 === piece.near.start) {
-        merged[merged.length - 1] = {
-          near: {...last.near, end: piece.near.end, except: [...last.near.except, ...piece.near.except], jaccard: Math.min(last.near.jaccard, piece.near.jaccard)},
-          covered: [...last.covered, ...piece.covered],
-        };
-      } else {
-        merged.push(piece);
-      }
-    }
-    for (const piece of merged) {
-      if (!("near" in piece)) continue;
-      stats.near_blocks++;
-      stats.near_lines += new Set(piece.covered.map((unit) => unit.line)).size;
-      stats.near_jaccard.push(Math.round(piece.near.jaccard * 1000) / 1000);
-    }
-    return merged;
+    return pieces;
   }
 
   /** A chunk against the candidate's region (the candidate widened by the chunk's length each side, then trimmed
@@ -381,36 +476,8 @@ export class Cleaner {
     let last = ops.length - 1;
     while (last > first && ops[last].kind !== "same") last--;
     if (first < 0) return [{verbatim: part}];
-    const except: string[] = [];
-    let before = source[low + (ops[first] as {i: number}).i];
-    for (let at = first; at <= last; ) {
-      const op = ops[at];
-      if (op.kind === "same") {
-        before = source[low + op.i];
-        at++;
-        continue;
-      }
-      const removed: Unit[] = [];
-      const added: Unit[] = [];
-      for (; ops[at].kind !== "same"; at++) {
-        const step = ops[at];
-        if (step.kind === "del") removed.push(source[low + step.i]);
-        else if (step.kind === "ins") added.push(part[step.j]);
-      }
-      removed.forEach((old, index) => {
-        const now = added[index];
-        // A word diff only between lines of one indentation: a re-indented line is written out whole.
-        const indent = indentation(old.key);
-        if (now && indent === indentation(now.key) && wordJaccard(old.key.trimStart(), now.key.trimStart()) >= 0.5) {
-          except.push(` ${position(old)}: ${indent}${wordDiff(old.key.trimStart(), now.key.trimStart())}`);
-        } else {
-          except.push(` ${position(old)} missing here: ${old.text}`);
-          if (now) except.push(` after ${position(old)}, new: ${now.text}`);
-        }
-      });
-      const anchor = removed.at(-1) ?? before;
-      for (const now of added.slice(removed.length)) except.push(` after ${position(anchor)}, new: ${now.text}`);
-    }
+    const region = source.slice(low, high);
+    const except = changes(region, part, ops.slice(first, last + 1), region[(ops[first] as {i: number}).i]);
     const start = low + (ops[first] as {i: number}).i;
     const end = low + (ops[last] as {i: number}).i;
     const from = (ops[first] as {j: number}).j;
@@ -437,10 +504,6 @@ export class Cleaner {
   private render(pieces: Piece[], lines: Line[], stats: Stats): string {
     const out: string[] = [];
     for (const piece of pieces) {
-      if ("block" in piece) {
-        out.push(piece.block);
-        continue;
-      }
       if ("near" in piece) {
         out.push(this.nearBlock(piece.near));
         continue;
@@ -476,7 +539,7 @@ export class Cleaner {
     return {
       name: "recall",
       label: "recall",
-      description: "Return the original, full text of an earlier tool result (or a line range of it) that was shortened with references like [same as #4 lines 1-212]. Use it only when you need exact text a reference does not show.",
+      description: "Return the original text of an earlier tool result, or a line range of it. A shortened result's references are exact: [same as #4 lines 1-212] stands for an exact copy of those lines, and a [like ..., except: ...] block lists every change. Call this only when you need the literal text itself.",
       parameters: {
         type: "object",
         properties: {
