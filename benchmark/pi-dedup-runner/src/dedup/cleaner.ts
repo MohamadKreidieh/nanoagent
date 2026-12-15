@@ -3,17 +3,20 @@ import type {ImageContent, TextContent, ToolResultMessage} from "@earendil-works
 import {appendFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {type Mode, PARAMETERS} from "./config.js";
+import {verify} from "./decode.js";
 import {diff, wordDiff, wordJaccard} from "./diff.js";
 import {terminal, transcript} from "./filler.js";
 import {est, indentation, type Line, murmur3, position, range, rawLines, trivial, type Unit, units, words} from "./text.js";
 
 /** Text the model has seen that a later tool result can point to: an earlier result (#N), the user's message, a
  * text the model sent as a tool call's argument, or the earlier lines of the result being cleaned ("" name). */
-interface Source {
+export interface Source {
   order: number;
   name: string;
   suffix: string;
   units: Unit[];
+  // Each unit's index by its position as written ("line 5 sentence 2"), made when the decoder first needs it.
+  positions?: Map<string, number>;
 }
 
 interface Chunk {
@@ -250,6 +253,7 @@ export class Cleaner {
       if (this.filler) stats.filler_removed_est = est(raw) - est(lines.map((line) => line.text).join("\n"));
       const list = units(lines);
       const body = this.render(this.repeats ? this.encode(list, stats) : [{verbatim: list}], lines, stats);
+      if (this.repeats) verify(ref, body, list, this.sources);
       const text = body !== raw
         ? `[${ref} shortened by context-dedup; recall("${ref}") returns it in full]\n${body}`
         : this.repeats && PARAMETERS.label_results ? `[${ref}]\n${body}` : body;
@@ -290,7 +294,8 @@ export class Cleaner {
         if (entries) entries.push(indexed);
         else local.set(key, [indexed]);
       }
-      const run = this.exact(list, i, self, local);
+      // A line repeating the one before it is R3's, so no reference starts there and its run collapses whole.
+      const run = i > 0 && list[i].text === list[i - 1].text ? null : this.exact(list, i, self, local);
       if (!run) {
         pending.push(list[i++]);
         continue;
@@ -451,7 +456,7 @@ export class Cleaner {
         const repeated = j - i - 1;
         out.push(unit.text);
         if (repeated && est(joined(list.slice(i, j))) >= PARAMETERS.rle_min_tokens) {
-          out.push(`[previous line repeated ${repeated} more times]`);
+          out.push(`[previous line repeated ${repeated} more time${repeated === 1 ? "" : "s"}]`);
           stats.rle_lines += repeated;
           i = j;
         } else {
