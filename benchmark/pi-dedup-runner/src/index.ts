@@ -58,7 +58,7 @@ export interface PiOptions {
   // The run's folder of raw records, where the runner keeps PI's events and messages as PI gives them.
   raw: string;
   // What the context cleaner does to each tool result before the model sees it (src/dedup/): nothing (off),
-  // repetition removal (repeats), filler removal (filler), or both.
+  // repetition removal (repeats), filler removal (filler), both, or both with tagged references (both-tagged).
   dedup: Mode;
 }
 
@@ -117,7 +117,7 @@ export function parseOptions(value: Record<string, unknown> = {}): PiOptions {
     throw new Error("PI option 'max_tokens' must be a positive integer");
   }
   if (tools !== undefined && tools !== "coding") throw new Error("PI option 'tools' must be 'coding' when set");
-  if (typeof dedup !== "string" || !MODES.has(dedup as Mode)) throw new Error("PI option 'dedup' must be one of off, repeats, filler or both");
+  if (typeof dedup !== "string" || !MODES.has(dedup as Mode)) throw new Error("PI option 'dedup' must be one of off, repeats, filler, both or both-tagged");
   return {
     provider,
     model,

@@ -68,4 +68,5 @@ harness_options > dict[run.Harness, run.HarnessOptions]:
   pi-dedup-repeats: {tools: coding, skills: .pi/agent/skills, dedup: repeats}
   pi-dedup-filler: {tools: coding, skills: .pi/agent/skills, dedup: filler}
   pi-dedup-both: {tools: coding, skills: .pi/agent/skills, dedup: both}
+  pi-dedup-tagged: {tools: coding, skills: .pi/agent/skills, dedup: both-tagged}
   dsh: {sandbox: danger-full-access, skills: .agents/skills}

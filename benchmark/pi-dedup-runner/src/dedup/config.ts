@@ -32,7 +32,9 @@ export const PARAMETERS = {
   label_results: true,
   // Lines longer than this are matched sentence by sentence.
   long_line_chars: 400,
+  // Tagged mode: consecutive top-level JSON fields under this many tokens are one part.
+  tag_small_field_tokens: 30,
 };
 
-export type Mode = "off" | "repeats" | "filler" | "both";
-export const MODES = new Set<Mode>(["off", "repeats", "filler", "both"]);
+export type Mode = "off" | "repeats" | "filler" | "both" | "both-tagged";
+export const MODES = new Set<Mode>(["off", "repeats", "filler", "both", "both-tagged"]);

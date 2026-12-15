@@ -104,6 +104,7 @@ class Harness(Enum):
     PI_DEDUP_REPEATS = "pi-dedup-repeats"
     PI_DEDUP_FILLER = "pi-dedup-filler"
     PI_DEDUP_BOTH = "pi-dedup-both"
+    PI_DEDUP_TAGGED = "pi-dedup-tagged"
 
 
 # The harnesses a pi runner runs, each with its runner's folder in benchmark/.
@@ -176,7 +177,7 @@ class HarnessOptions(Config):
 
     sandbox: str | None = None
     tools: str | None = None
-    # The pi-dedup harnesses' context cleaner mode: off, repeats, filler or both.
+    # The pi-dedup harnesses' context cleaner mode: off, repeats, filler, both or both-tagged.
     dedup: str | None = None
     # The folder of the harness's home it reads skills from, where the run installs the case's skill.
     skills: str = MISSING

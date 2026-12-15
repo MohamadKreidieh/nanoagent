@@ -3,9 +3,10 @@ import type {ImageContent, TextContent, ToolResultMessage} from "@earendil-works
 import {appendFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {type Mode, PARAMETERS} from "./config.js";
-import {verify} from "./decode.js";
+import {type Tags, verify, verifyTagged} from "./decode.js";
 import {diff, type Op, wordDiff, wordJaccard} from "./diff.js";
 import {terminal, transcript} from "./filler.js";
+import {structure} from "./structure.js";
 import {est, indentation, type Line, murmur3, position, range, rawLines, trivial, type Unit, units, words} from "./text.js";
 
 /** Text the model has seen that a later tool result can point to: an earlier result (#N), the user's message, a
@@ -74,6 +75,16 @@ interface Near {
   jaccard: number;
 }
 
+/** A chunk the tagged mode wrote out, which later <same> and <like> point to: its units numbered by its own lines. */
+interface Tag {
+  id: string;
+  name: string;
+  result: number;
+  units: Unit[];
+  keys: string[];
+  shingles: Set<string>;
+}
+
 interface Stats {
   ref: string;
   tool_call_id: string;
@@ -90,6 +101,8 @@ interface Stats {
   near_jaccard: number[];
   rle_lines: number;
   ms: number;
+  // Tagged mode only: the estimated tokens of its <result> and <chunk> tags.
+  tag_est?: number;
 }
 
 const TOTALS = ["raw_chars", "raw_est", "shown_est", "filler_removed_est", "exact_runs", "exact_lines", "near_blocks", "near_lines", "rle_lines"] as const;
@@ -189,8 +202,9 @@ function label(tool: string, args: Record<string, unknown>): string {
 
 /** The except lines for an edit script from `old` (a source's units) to `now`: each changed stretch as word diffs
  * (lines of one indentation and alike), missing lines and new lines, placed by the source's line positions;
- * `before` is the source unit before `old`'s first. */
-function changes(old: Unit[], now: Unit[], ops: Op[], before: Unit): string[] {
+ * `before` is the source unit before `old`'s first, null when there is none (new lines then go before line 1).
+ * With `keyed` (the tagged mode), lines that start with the same word (a JSON key) are alike too. */
+function changes(old: Unit[], now: Unit[], ops: Op[], before: Unit | null, keyed = false): string[] {
   const except: string[] = [];
   for (let at = 0; at < ops.length; ) {
     const op = ops[at];
@@ -210,7 +224,8 @@ function changes(old: Unit[], now: Unit[], ops: Op[], before: Unit): string[] {
       const line = added[index];
       // A word diff only between lines of one indentation: a re-indented line is written out whole.
       const indent = indentation(gone.key);
-      if (line && indent === indentation(line.key) && wordJaccard(gone.key.trimStart(), line.key.trimStart()) >= 0.5) {
+      const alike = wordJaccard(gone.key.trimStart(), line?.key.trimStart() ?? "") >= 0.5 || (keyed && gone.key.trimStart().split(" ")[0] === line?.key.trimStart().split(" ")[0]);
+      if (line && indent === indentation(line.key) && alike) {
         except.push(` ${position(gone)}: ${indent}${wordDiff(gone.key.trimStart(), line.key.trimStart())}`);
       } else {
         except.push(` ${position(gone)} missing here: ${gone.text}`);
@@ -218,9 +233,14 @@ function changes(old: Unit[], now: Unit[], ops: Op[], before: Unit): string[] {
       }
     });
     const anchor = removed.at(-1) ?? before;
-    for (const line of added.slice(removed.length)) except.push(` after ${position(anchor)}, new: ${line.text}`);
+    for (const line of added.slice(removed.length)) except.push(anchor ? ` after ${position(anchor)}, new: ${line.text}` : ` before ${position(old[0])}, new: ${line.text}`);
   }
   return except;
+}
+
+/** A chunk's units numbered by the chunk's own lines (its first line is line 1). */
+function renumber(list: Unit[], from: number): Unit[] {
+  return list.map((unit) => ({...unit, a: unit.line - from + 1, b: unit.line - from + 1}));
 }
 
 /** The string arguments of a tool call long enough to be pointed to, each with the name of its nearest key. */
@@ -252,11 +272,22 @@ export class Cleaner {
   private windows = new Map<string, {source: Source; at: number}[]>();
   private lsh: CandidateSource = new MinHashLsh();
   private totals: Record<string, number> = {results: 0, eligible: 0, recall_calls: 0};
+  // The tagged mode's own state: the chunks written out (by id, by result in order, by match keys, by name, and in
+  // MinHash bands) and every chunk's raw lines in its result, for recall.
+  private readonly tagged: boolean;
+  private tags = new Map<string, Tag>();
+  private tagOrder = new Map<number, string[]>();
+  private exactTags = new Map<string, string>();
+  private tagsByName = new Map<string, Tag[]>();
+  private tagLsh: CandidateSource = new MinHashLsh();
+  private chunkLines = new Map<string, {ref: string; first: number; last: number}>();
 
   constructor(private readonly mode: Exclude<Mode, "off">, private readonly raw: string, private readonly onFailure: () => void) {
     this.repeats = mode === "repeats" || mode === "both";
-    this.filler = mode === "filler" || mode === "both";
+    this.filler = mode === "filler" || mode === "both" || mode === "both-tagged";
+    this.tagged = mode === "both-tagged";
     for (const name of TOTALS) this.totals[name] = 0;
+    if (this.tagged) this.totals.tag_est = 0;
   }
 
   /** transformContext must not throw (pi-agent-core's contract), so a failure is kept, the run aborted, and the
@@ -323,10 +354,13 @@ export class Cleaner {
       ref, tool_call_id: message.toolCallId, tool: message.toolName, eligible, raw_chars: raw.length, raw_est: est(raw), shown_est: est(raw),
       filler_removed_est: 0, exact_runs: 0, exact_lines: 0, near_blocks: 0, near_lines: 0, near_jaccard: [], rle_lines: 0, ms: 0,
     };
-    if (this.repeats && !recall) {
+    if (this.tagged) {
+      stats.tag_est = 0;
+      if (!recall) this.tagResult(message, raw, call, eligible, stats);
+    } else if (this.repeats && !recall) {
       for (const [key, text] of argumentTexts(call.arguments, "content")) this.index(`the ${key} you sent in call ${ref}`, "", units(rawLines(text)));
     }
-    if (eligible) {
+    if (eligible && !this.tagged) {
       const lines = this.filler ? transcript(terminal(raw)) ?? terminal(raw) : rawLines(raw);
       const found: Stats = {...stats, near_jaccard: []};
       if (this.filler) found.filler_removed_est = est(raw) - est(lines.map((line) => line.text).join("\n"));
@@ -353,7 +387,144 @@ export class Cleaner {
     if (eligible) this.totals.eligible++;
     if (recall) this.totals.recall_calls++;
     for (const name of TOTALS) this.totals[name] += stats[name];
+    if (this.tagged) this.totals.tag_est += stats.tag_est!;
     appendFileSync(join(this.raw, "dedup.jsonl"), `${JSON.stringify(stats)}\n`);
+  }
+
+  /** The tagged mode (both-tagged): the result as <result id="N" cmd="..."> holding its parts (structure.ts), each
+   * written out as <chunk id="N.part">, or, when that is short enough, <same as="..."/> for a chunk written before
+   * (a run of one result's chunks as "first-last", part of one with lines="a-b") or <like as="..."> listing every
+   * change; repeated lines keep their count note. A result under min_result_tokens is written out whole, its id
+   * naming it. Filler removal comes first, as in both; references point only to chunks written out. */
+  private tagResult(message: ToolResultMessage, raw: string, call: {name: string; arguments: Record<string, unknown>}, eligible: boolean, stats: Stats): void {
+    const n = this.results;
+    const ref = `#${n}`;
+    const what = call.name === "bash" ? clip(command(String(call.arguments.command ?? "")), 50) : label(call.name, call.arguments).replace(": ", " ");
+    const open = `<result id="${n}" cmd="${what.replace(/"/g, "'")}">`;
+    const body: string[] = [];
+    let tagChars = open.length + "</result>".length;
+    let list: Unit[];
+    if (!eligible) {
+      list = units(rawLines(raw));
+      body.push(raw);
+      this.chunkLines.set(String(n), {ref, first: 1, last: list.at(-1)!.b});
+      this.register({id: String(n), name: "", result: n, units: renumber(list, 0), keys: [], shingles: new Set()});
+    } else {
+      const cleaned = transcript(terminal(raw));
+      const lines = cleaned ?? terminal(raw);
+      stats.filler_removed_est = est(raw) - est(lines.map((line) => line.text).join("\n"));
+      list = units(lines);
+      type Choice = {same: Tag; text: string; lines: number} | {text: string; lines: number; jaccard?: number; rle?: number};
+      const chosen: Choice[] = [];
+      let at = 0;
+      for (const part of structure(lines, cleaned !== null)) {
+        const own: Unit[] = [];
+        for (; at < list.length && list[at].line < part.to; at++) own.push(list[at]);
+        const id = `${n}.${part.id}`;
+        this.chunkLines.set(id, {ref, first: own[0].a, last: own.at(-1)!.b});
+        const scratch: Stats = {...stats, rle_lines: 0, near_jaccard: []};
+        const literal = [`<chunk id="${id}">`, this.render([{verbatim: own}], lines, scratch), "</chunk>"].join("\n");
+        const numbered = renumber(own, part.from);
+        const found = this.tagReference(numbered, part.name, est(literal) * PARAMETERS.max_encoded_ratio);
+        if (found) {
+          chosen.push({...found, lines: part.to - part.from});
+          continue;
+        }
+        chosen.push({text: literal, lines: part.to - part.from, rle: scratch.rle_lines});
+        tagChars += `<chunk id="${id}">`.length + "</chunk>".length;
+        this.register({id, name: part.name, result: n, units: numbered, keys: numbered.map((unit) => unit.key), shingles: shingles(numbered)});
+      }
+      // Consecutive references to consecutive chunks of one result become one span.
+      for (let i = 0; i < chosen.length; i++) {
+        const first = chosen[i];
+        if (!("same" in first)) {
+          body.push(first.text);
+          if (first.text.startsWith("<like")) {
+            stats.near_blocks++;
+            stats.near_lines += first.lines;
+            stats.near_jaccard.push(Math.round(first.jaccard! * 1000) / 1000);
+          } else {
+            stats.rle_lines += first.rle ?? 0;
+          }
+          continue;
+        }
+        const order = this.tagOrder.get(first.same.result)!;
+        let last = i;
+        let lines = first.lines;
+        while (last + 1 < chosen.length) {
+          const next = chosen[last + 1];
+          const previous = chosen[last] as {same: Tag};
+          if (!("same" in next) || next.same.result !== first.same.result || order.indexOf(next.same.id) !== order.indexOf(previous.same.id) + 1 || this.tags.has(`${first.same.id}-${next.same.id}`)) break;
+          last++;
+          lines += next.lines;
+        }
+        body.push(last > i ? `<same as="${first.same.id}-${(chosen[last] as {same: Tag}).same.id}"/>` : first.text);
+        stats.exact_runs++;
+        stats.exact_lines += lines;
+        i = last;
+      }
+    }
+    const text = [open, ...body, "</result>"].join("\n");
+    const tags: Tags = {
+      chunk: (id) => this.tags.get(id)?.units ?? null,
+      span: (from, to) => {
+        const a = this.tags.get(from);
+        const b = this.tags.get(to);
+        if (!a || !b || a.result !== b.result) return null;
+        const order = this.tagOrder.get(a.result)!;
+        const ids = order.slice(order.indexOf(from), order.indexOf(to) + 1);
+        return ids.length > 1 ? ids.flatMap((id) => this.tags.get(id)!.units) : null;
+      },
+    };
+    verifyTagged(ref, text, list, tags);
+    const images = message.content.filter((part): part is ImageContent => part.type === "image");
+    this.shown.set(message.toolCallId, {...message, content: [{type: "text", text}, ...images]});
+    stats.shown_est = est(text);
+    stats.tag_est = Math.ceil(tagChars / 4);
+  }
+
+  private register(tag: Tag): void {
+    this.tags.set(tag.id, tag);
+    if (!this.tagOrder.has(tag.result)) this.tagOrder.set(tag.result, []);
+    this.tagOrder.get(tag.result)!.push(tag.id);
+    if (!tag.keys.length) return;
+    const keys = tag.keys.join("\n");
+    if (!this.exactTags.has(keys)) this.exactTags.set(keys, tag.id);
+    if (tag.name) this.tagsByName.set(tag.name, [...(this.tagsByName.get(tag.name) ?? []), tag]);
+    this.tagLsh.add({source: {order: this.tags.size, name: tag.id, suffix: "", units: tag.units}, start: 0, end: tag.units.length, shingles: tag.shingles});
+  }
+
+  /** The shortest reference for a chunk, within `limit` tokens: <same> for a chunk written before with the same match
+   * keys, or for lines of one; else <like> against a chunk of the same name or one MinHash finds alike. */
+  private tagReference(numbered: Unit[], name: string, limit: number): ({same: Tag; text: string} | {text: string; jaccard: number}) | null {
+    const keys = numbered.map((unit) => unit.key);
+    const exact = this.exactTags.get(keys.join("\n"));
+    if (exact) {
+      const text = `<same as="${exact}"/>`;
+      return est(text) <= limit ? {same: this.tags.get(exact)!, text} : null;
+    }
+    const own = shingles(numbered);
+    const candidates = new Set<Tag>(name ? this.tagsByName.get(name) ?? [] : []);
+    for (const chunk of this.tagLsh.candidates({source: {order: this.tags.size, name: "", suffix: "", units: numbered}, start: 0, end: numbered.length, shingles: own})) candidates.add(this.tags.get(chunk.source.name)!);
+    let best: {text: string; jaccard: number} | null = null;
+    const consider = (text: string, similarity: number) => {
+      if (est(text) <= limit && (!best || est(text) < est(best.text))) best = {text, jaccard: similarity};
+    };
+    for (const tag of candidates) {
+      if (tag.keys.length > keys.length && !numbered.some((unit) => unit.sub) && !tag.units.some((unit) => unit.sub)) {
+        for (let offset = 0; offset + keys.length <= tag.keys.length; offset++) {
+          if (keys.every((key, index) => tag.keys[offset + index] === key)) {
+            consider(`<same as="${tag.id}" lines="${offset + 1}-${offset + keys.length}"/>`, 1);
+            break;
+          }
+        }
+      }
+      const similarity = jaccard(own, tag.shingles);
+      if (similarity < PARAMETERS.jaccard_min && !(name && tag.name === name)) continue;
+      const except = changes(tag.units, numbered, diff(tag.keys, keys), null, true);
+      if (except.length) consider([`<like as="${tag.id}">`, ...except, "</like>"].join("\n"), similarity);
+    }
+    return best;
   }
 
   /** R1 then R2: the result's units, with stretches seen before replaced by references. */
@@ -560,6 +731,7 @@ export class Cleaner {
 
   /** The recall tool: an earlier tool result's original text, or lines of it, exactly. */
   recallTool(): AgentTool {
+    if (this.tagged) return this.tagRecallTool();
     return {
       name: "recall",
       label: "recall",
@@ -583,6 +755,40 @@ export class Cleaner {
         const end = end_line ?? lines.length;
         if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end > lines.length) {
           throw new Error(`lines ${start}-${end} are not a range of ${ref}, which has lines 1-${lines.length}`);
+        }
+        return {content: [{type: "text", text: lines.slice(start - 1, end).join("\n")}], details: undefined};
+      },
+    } as AgentTool;
+  }
+
+  /** The tagged mode's recall: a result (N) or chunk (N.part) by id, or lines of it, exactly as the tool gave it. */
+  private tagRecallTool(): AgentTool {
+    return {
+      name: "recall",
+      label: "recall",
+      description: "Return the original text of an earlier tool result or chunk, by its id: a result as N (from <result id=\"N\">), a chunk as N.part (from <chunk id=\"N.part\">), optionally only some of its lines. <same as=\"...\"/> stands for an exact copy of tagged text already in your context (a span \"first-last\" for those chunks in order, lines=\"a-b\" for lines of one), and <like as=\"...\"> is that chunk with every change listed, by its own line numbers. Call this only when you need the literal text itself.",
+      parameters: {
+        type: "object",
+        properties: {
+          ref: {type: "string", description: "The result or chunk id, as N or N.part"},
+          start_line: {type: "integer", minimum: 1, description: "The first line to return (1-based)"},
+          end_line: {type: "integer", minimum: 1, description: "The last line to return (inclusive)"},
+        },
+        required: ["ref"],
+        additionalProperties: false,
+      },
+      execute: async (_id, params) => {
+        const {ref, start_line, end_line} = params as {ref: string; start_line?: number; end_line?: number};
+        const id = ref.replace(/^#/, "");
+        const chunk = this.chunkLines.get(id);
+        const whole = this.originals.get(`#${id}`);
+        if (!chunk && whole === undefined) throw new Error(`there is no tool result or chunk ${JSON.stringify(ref)}: the results so far are 1 to ${this.results}, and a chunk's id is in its <chunk id="..."> tag`);
+        const all = (chunk ? this.originals.get(chunk.ref)! : whole!).split("\n");
+        const lines = chunk ? all.slice(chunk.first - 1, chunk.last) : all;
+        const start = start_line ?? 1;
+        const end = end_line ?? lines.length;
+        if (!Number.isInteger(start) || !Number.isInteger(end) || start < 1 || end < start || end > lines.length) {
+          throw new Error(`lines ${start}-${end} are not a range of ${id}, which has lines 1-${lines.length}`);
         }
         return {content: [{type: "text", text: lines.slice(start - 1, end).join("\n")}], details: undefined};
       },
