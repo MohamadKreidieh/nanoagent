@@ -1,7 +1,7 @@
 import type {Source} from "./cleaner.js";
 import {indentation, matchKey, position, range, type Unit} from "./text.js";
 
-const SAME = /^\[same as (.+)\]$/s;
+const SAME = /^\[identical to (.+)\]$/s;
 const LIKE = /^\[like (.+), except:$/s;
 const REPEATED = /^\[previous line repeated (\d+) more times?\]$/;
 // The body is split at \n, so a line's text may still hold \r or another terminator: the patterns take any character (s).

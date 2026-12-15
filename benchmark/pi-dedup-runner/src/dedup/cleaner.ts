@@ -143,23 +143,47 @@ function clip(text: string, length: number): string {
   return text.length > length ? `${text.slice(0, length - 3)}...` : text;
 }
 
-/** A bash command's first line without what only sets it up: leading `cd <dir> &&` or `cd <dir>;` steps and
- * variable assignments. */
-function command(text: string): string {
-  let rest = text.split("\n")[0].trim();
-  for (;;) {
-    const next = rest
-      .replace(/^cd(?:\s+(?:"[^"]*"|'[^']*'|[^\s;&]+))?\s*(?:&&|;)\s*/, "")
-      .replace(/^(?:[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|[^\s;&]*)\s+)+/, "");
-    if (next === rest) return rest;
-    rest = next;
+/** A command's parts split at && and ; outside quotes. */
+function chain(text: string): string[] {
+  const parts: string[] = [];
+  let quote = "";
+  let from = 0;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (quote) {
+      if (char === quote) quote = "";
+    } else if (char === '"' || char === "'") {
+      quote = char;
+    } else if (char === ";" || (char === "&" && text[i + 1] === "&")) {
+      parts.push(text.slice(from, i));
+      from = i + (char === ";" ? 1 : 2);
+      i = from - 1;
+    }
   }
+  parts.push(text.slice(from));
+  return parts;
+}
+
+/** A path as its file name. */
+function fileName(path: string): string {
+  return path.slice(path.lastIndexOf("/") + 1);
+}
+
+/** What a bash call did: the last command of its first line's && or ; chain, after dropping cd steps and leading
+ * variable assignments, with file paths as their names, no quote marks, and no interpreter before a script. */
+function command(text: string): string {
+  const parts = chain(text.split("\n")[0]).map((part) => part.trim().replace(/^(?:[A-Za-z_]\w*=(?:"[^"]*"|'[^']*'|[^\s;&]*)\s+)+/, ""));
+  const kept = parts.filter((part) => part && !/^cd(?:\s|$)/.test(part));
+  return (kept.at(-1) ?? parts.at(-1) ?? "")
+    .replace(/[^\s"']*\/[^\s"']*/g, fileName)
+    .replace(/["']/g, "")
+    .replace(/^(?:python3?|node|bash|sh)\s+(?=\S+\.\w+(?:\s|$))/, "");
 }
 
 /** A result's label: its tool and what it acted on. */
 function label(tool: string, args: Record<string, unknown>): string {
   if (tool === "bash") return `bash: ${clip(command(String(args.command ?? "")), 50)}`;
-  const what = ["read", "edit", "write"].includes(tool) ? String(args.path ?? "") : JSON.stringify(args).slice(0, 60);
+  const what = ["read", "edit", "write"].includes(tool) ? fileName(String(args.path ?? "")) : JSON.stringify(args).slice(0, 60);
   return clip(`${tool}: ${what}`, 70);
 }
 
@@ -496,7 +520,7 @@ export class Cleaner {
 
   private nearBlock(near: Near): string {
     const where = reference(near.source, near.start, near.end);
-    return near.except.length ? [`[like ${where}, except:`, ...near.except, "]"].join("\n") : `[same as ${where}]`;
+    return near.except.length ? [`[like ${where}, except:`, ...near.except, "]"].join("\n") : `[identical to ${where}]`;
   }
 
   /** The pieces as text: verbatim lines as shown (a long line whole when all its sentences are verbatim), with R3
@@ -539,7 +563,7 @@ export class Cleaner {
     return {
       name: "recall",
       label: "recall",
-      description: "Return the original text of an earlier tool result, or a line range of it. A shortened result's references are exact: [same as #4 lines 1-212] stands for an exact copy of those lines, and a [like ..., except: ...] block lists every change. Call this only when you need the literal text itself.",
+      description: "Return the original text of an earlier tool result, or a line range of it. A shortened result's references are exact: [identical to #4 lines 1-212] stands for an exact copy of those lines, and a [like ..., except: ...] block lists every change. Call this only when you need the literal text itself.",
       parameters: {
         type: "object",
         properties: {
