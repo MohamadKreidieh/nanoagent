@@ -1,0 +1,14 @@
+DOC-AKL-01   build 5.4.30   Windows Server 2022          SQL Server 2019       modules: Archive, Export                   update service: not connected   archive volumes: 2   sign-in: local
+DOC-AKL-02   build 6.2.28   Windows Server 2022          SQL Server 2022       modules: Export, OCR                       update service: connected       archive volumes: 1   sign-in: local
+DOC-BCN-01   build 6.2.30   Windows Server 2022          SQL Server 2022       modules: OCR, Workflow                     update service: not connected   archive volumes: 1   sign-in: local
+DOC-BCN-02   build 6.2.32   Windows Server 2022          SQL Server 2022       modules: Workflow                          update service: connected       archive volumes: 2   sign-in: local
+DOC-CHI-03   build 6.2.31   Windows Server 2022          SQL Server 2019       modules: Archive, Export                   update service: connected       archive volumes: 2   sign-in: local
+DOC-HEL-01   build 5.4.29   Windows Server 2019          SQL Server 2019       modules: Archive, Export                   update service: not connected   archive volumes: 3   sign-in: local
+DOC-HEL-02   build 5.4.33   Windows Server 2019          SQL Server 2019       modules: Archive                           update service: connected       archive volumes: 2   sign-in: local
+DOC-LIS-01   build 6.2.29   Windows Server 2022          SQL Server 2022       modules: Export                            update service: connected       archive volumes: 1   sign-in: local
+DOC-MNL-01   build 6.2.35   Windows Server 2025          SQL Server 2022       modules: OCR                               update service: connected       archive volumes: 1   sign-in: local
+DOC-OSL-01   build 6.2.25   Windows Server 2022          SQL Server 2019       modules: Export, Workflow                  update service: connected       archive volumes: 2   sign-in: local
+DOC-PRG-01   build 5.4.31   Windows Server 2022          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 1   sign-in: local
+DOC-SEL-01   build 6.2.33   Ubuntu Server 24.04 LTS      PostgreSQL 16         modules: Archive, Export                   update service: connected       archive volumes: 3   sign-in: local
+DOC-STO-01   build 5.4.27   Red Hat Enterprise Linux 8   PostgreSQL 15         modules: Export, OCR                       update service: not connected   archive volumes: 1   sign-in: local
+DOC-YVR-01   build 6.2.27   Windows Server 2022          SQL Server 2019       modules: Export                            update service: not connected   archive volumes: 1   sign-in: local

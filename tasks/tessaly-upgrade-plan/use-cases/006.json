@@ -1,0 +1,9 @@
+{
+  "prompt": "I'm putting together the autumn patch plan for our Tessaly servers across the Nordic and Baltic offices. For every server we still have an open ticket on, I need the earliest build that sorts out all of the bugs we've reported on it, and which of their known issues it would then be exposed to. The server inventory and this week's export of our support cases are in the folder.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    "servers.txt": "use-cases/files/006/servers.txt",
+    "support-cases.csv": "use-cases/files/006/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/006/.releases/session.bin"
+  }
+}

@@ -1,0 +1,9 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-118430,2026-02-19,Closed,"Word check-in makes two copies of every version on the Delhi archive server",CRS-3247,DOC-DEL-01
+TS-118902,2026-03-11,Open,"Every check-in from Word creates a duplicate version",CRS-3247,"DOC-DEL-02, DOC-MEX-01"
+TS-119355,2026-03-26,Open,"OCR skips scanned pages that are rotated sideways",CRS-3238,DOC-MEX-01
+TS-119871,2026-04-20,Open,"Search can't find anything with an apostrophe in it, like D'Souza",CRS-3249,DOC-KUL-01
+TS-120236,2026-05-14,Open,"Purchase orders stuck at the join when the Legal branch is skipped",CRS-3268,DOC-BNE-01
+TS-120714,2026-06-02,Open,"Single sign-on broke when Entra rolled its signing certificate, Signature validation failed",CRS-3285,DOC-CDG-01
+TS-121188,2026-06-24,Open,"Archive move job shows documents twice in the report when they have versions",CRS-3293,DOC-BNE-02
+TS-121650,2026-07-16,Closed,"Metadata export only keeps the first value of multi-value fields",CRS-3302,DOC-BNE-02

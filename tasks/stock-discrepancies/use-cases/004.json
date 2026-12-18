@@ -1,0 +1,7 @@
+{
+  "prompt": "Harbourside keep telling me our numbers never add up when we swap stock with them, and now I'm starting to wonder myself. We counted every morning here at Fore Street from 7 September to the 24th. Has anything genuinely gone missing on our side? For each product I need how many and between which two counts.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/004/.backoffice/shop.bin"
+  }
+}

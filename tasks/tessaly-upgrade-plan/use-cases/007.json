@@ -1,0 +1,9 @@
+{
+  "prompt": "Our Linux document servers have a handful of open cases with Tessaly. For each server that has one, what's the minimum build that gets every bug on it fixed, and what known issues would we be carrying on that build? Server list and the case export are in here.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    "servers.txt": "use-cases/files/007/servers.txt",
+    "support-cases.csv": "use-cases/files/007/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/007/.releases/session.bin"
+  }
+}

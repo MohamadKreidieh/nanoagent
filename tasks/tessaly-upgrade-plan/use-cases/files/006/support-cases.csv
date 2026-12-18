@@ -1,0 +1,8 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-730118,2026-03-17,Closed,"OCR text from our two-column customs declarations runs straight across both columns",CRS-2668,DOC-VNO-01
+TS-730562,2026-04-02,Open,"Task reminders reach the Aarhus approvers at 3am, looks like they go out on server time",CRS-2689,DOC-AAR-01
+TS-731004,2026-04-21,Open,"Nightly disposal job stops at the same document every night, the one whose retention policy we deleted",CRS-2731,"DOC-AAR-01, DOC-OSL-02, DOC-RIX-01"
+TS-731377,2026-05-06,Open,"Can't take archive volume 1 offline, it keeps saying an integrity check is running",CRS-2752,DOC-HEL-03
+TS-731850,2026-06-01,Closed,"Retention Schedule report spins until it times out, never shows anything",CRS-2804,DOC-OSL-02
+TS-732291,2026-06-24,Open,"Dates in our Excel exports can't be sorted, Excel treats them as text",CRS-2780,DOC-STO-02
+TS-732706,2026-07-15,Open,"ZIP export of the Projects folder is missing documents and says nothing about it",CRS-2650,DOC-BGO-01

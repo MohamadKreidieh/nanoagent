@@ -1,0 +1,7 @@
+{
+  "prompt": "I've got the owners' quarterly meeting for Calder Court on Thursday and they always want to know which flats have picked up damage since the tenants moved in. Could you go through the inspection records on the system and tell me, flat by flat, what new problems there are?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/001/.inspections/records.bin"
+  }
+}

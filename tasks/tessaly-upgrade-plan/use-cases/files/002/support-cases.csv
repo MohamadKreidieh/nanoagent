@@ -1,0 +1,9 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-318204,2026-03-30,Closed,"Nightly sign-in slowdown around 2am, users on early shift wait a minute to log in",CRS-5097,DOC-BOS-02
+TS-318577,2026-04-09,Open,"Wildcard searches like *invoice time out after a minute on the Hamburg server",CRS-5092,DOC-HAM-01
+TS-319112,2026-05-04,Open,"Contracts sit at the join step forever when the Finance review branch is skipped",CRS-5106,"DOC-BOS-02, DOC-PHX-01"
+TS-319660,2026-06-15,Open,"Archive volumes on the NAS show Unavailable for a few seconds after every backup run",CRS-5183,DOC-MIL-01
+TS-320047,2026-07-02,Closed,"PDF export of emails drops the embedded images, signatures and logos missing",CRS-5211,DOC-BOS-01
+TS-320391,2026-07-21,Open,"Can't take archive volume 2 offline, says a document is in use when someone has it open",CRS-5174,"DOC-DAL-01, DOC-SEA-01"
+TS-320854,2026-08-13,Open,"Workflow designer forgets the due date if we set it in working days",CRS-5203,DOC-LYS-01
+TS-321230,2026-09-01,Closed,"Remember me keeps a disabled leaver's account signed in",CRS-5226,DOC-HAM-02

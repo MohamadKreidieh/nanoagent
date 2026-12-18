@@ -1,0 +1,7 @@
+{
+  "prompt": "Ray, my assistant manager, is convinced we've had a light-fingered customer or two in the run-up to Christmas. We've done the morning count every day from Monday 16 November through to Sunday the 6th of December. Before I say anything to the team, could you work out which products have losses we can't account for, how many went each time and between which two counts?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/003/.backoffice/shop.bin"
+  }
+}

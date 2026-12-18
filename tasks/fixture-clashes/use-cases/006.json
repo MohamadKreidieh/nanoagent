@@ -1,0 +1,7 @@
+{
+  "prompt": "Morning. Between the Severn flooding Tidewater Park and referees changing their minds, the office has sent out nine fixture lists since the middle of December, and we start again on the 17th. Can you look at the newest one and tell me which pitches are double-booked and which refs have been given games they can't do, and which of the lists caused each problem?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/006/.league/site.bin"
+  }
+}

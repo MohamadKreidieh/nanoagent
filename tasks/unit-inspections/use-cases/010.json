@@ -1,0 +1,7 @@
+{
+  "prompt": "I've just taken over Harbour View from Morwenna, who's retiring, and I'm meeting the tenants for the first time next week. Before I do, I'd like to know, for each flat, what's gone wrong since the person living there now moved in. Can you go through the inspection reports and tell me?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/010/.inspections/records.bin"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "prompt": "Can you double check something for me? Over the last few months I cancelled my radio subscription, an online course site and a coffee delivery, and I saved all the confirmation emails. Before I start calling them, I want to know if any of them owe me money for charging me after they should have stopped, and how much.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/010/.bankfeed/feed.bin",
+    "Cancellations/Lumen Learn subscription cancelled.eml": "use-cases/files/010/Cancellations/Lumen Learn subscription cancelled.eml",
+    "Cancellations/Subscription cancellation confirmation.eml": "use-cases/files/010/Cancellations/Subscription cancellation confirmation.eml",
+    "Cancellations/Your Brewcrate subscription is cancelled.eml": "use-cases/files/010/Cancellations/Your Brewcrate subscription is cancelled.eml"
+  }
+}

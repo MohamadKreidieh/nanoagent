@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, we're handing Kestrel House over to the new managing agent at the end of the month and they've asked for a short handover note. For each flat, what problems have appeared since the current tenant moved in?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/008/.inspections/records.bin"
+  }
+}

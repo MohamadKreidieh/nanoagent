@@ -1,0 +1,9 @@
+{
+  "prompt": "Which Tessaly build should each of our servers with open support cases go to, the earliest one that fixes all of its bugs, and what known issues will hit it there?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    "servers.txt": "use-cases/files/003/servers.txt",
+    "support-cases.csv": "use-cases/files/003/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/003/.releases/session.bin"
+  }
+}

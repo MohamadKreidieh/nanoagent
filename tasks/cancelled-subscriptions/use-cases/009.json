@@ -1,0 +1,9 @@
+{
+  "prompt": "I phoned Tidewater on February 10, 2026 to cancel my swim club membership, and they told me February would be the last month I'd pay for. Since then I've also cancelled Marquee Plus and a meditation app I was only trialing, and I saved the emails those two sent. My bank is Biscayne Federal. I'm trying to figure out whether anybody billed me after they should have stopped, and how much I need to chase down from each of them.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/009/.bankfeed/feed.bin",
+    "Cancellations/Trial cancelled.eml": "use-cases/files/009/Cancellations/Trial cancelled.eml",
+    "Cancellations/Your Marquee Plus membership has been cancelled.eml": "use-cases/files/009/Cancellations/Your Marquee Plus membership has been cancelled.eml"
+  }
+}

@@ -1,0 +1,7 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-960215,2026-04-22,Open,"Expense approvals hang at the join whenever the Travel branch is skipped",CRS-3866,"DOC-ANC-01, DOC-ELP-01, DOC-OMA-01, DOC-SLC-01"
+TS-960688,2026-05-07,Open,"Scheduled exports to \\files01\HR Records fail, the path has a space in it",CRS-3891,"DOC-BOI-02, DOC-FAI-01, DOC-TUS-01"
+TS-961140,2026-05-28,Closed,"OCR skips the sideways pages in scanned PDFs",CRS-3912,DOC-LAS-01
+TS-961593,2026-06-18,Open,"Archive volume page shows free space as a 12-digit byte count",CRS-3934,DOC-JUN-01
+TS-962047,2026-07-09,Open,"Rotated pages in scanned PDFs come out of OCR with no text at all",CRS-3912,"DOC-DEN-02, DOC-RNO-01"
+TS-962512,2026-08-04,Closed,"Export history lists jobs twice after the export service restarts",CRS-3955,"DOC-FAI-01, DOC-PDX-01"

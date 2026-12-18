@@ -1,0 +1,9 @@
+{
+  "prompt": "Ugh, I think my alarm company is still taking money. I called HomeShield on April 2, 2026 to cancel the monitoring and the rep told me it would stop at the end of April. I also cancelled the football streaming thing and my photo storage, and I've got their emails saved. Can you look through my Magnolia accounts and tell me which of these charged me after they were supposed to stop, and what I should ask each one to pay back?",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/006/.bankfeed/feed.bin",
+    "Cancellations/Gridiron Pass - cancellation confirmed.eml": "use-cases/files/006/Cancellations/Gridiron Pass - cancellation confirmed.eml",
+    "Cancellations/Snapvault Premium cancelled.eml": "use-cases/files/006/Cancellations/Snapvault Premium cancelled.eml"
+  }
+}

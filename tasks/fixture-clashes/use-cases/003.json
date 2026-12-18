@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from our chairman: \"Twelve versions of the fixture list since January and I've no idea whether it still adds up. Can somebody make sure no pitch has two games on it at once and no referee has been put somewhere they can't be?\" Could you do that for me on the league's admin site, and tell me which version brought in each problem? I want to reverse them at Thursday's committee.",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/003/.league/site.bin"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "The partners have asked IT for a straight answer on our Tessaly tickets before the year-end change freeze. Going server by server, for the ones with an open case, which is the first build that would close out every bug we've raised on it, and which known issues would we inherit by moving to it? Everything you need from our side, the server list and the case export from their portal, is in this folder.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    "servers.txt": "use-cases/files/008/servers.txt",
+    "support-cases.csv": "use-cases/files/008/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/008/.releases/session.bin"
+  }
+}

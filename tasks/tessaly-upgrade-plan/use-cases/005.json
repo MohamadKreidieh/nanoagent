@@ -1,0 +1,9 @@
+{
+  "prompt": "Quick one before I book the patch window: for the Tessaly servers that have open cases, what's the lowest build that clears all of their bugs, and which of Tessaly's known issues would still bite them on it?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    "servers.txt": "use-cases/files/005/servers.txt",
+    "support-cases.csv": "use-cases/files/005/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/005/.releases/session.bin"
+  }
+}

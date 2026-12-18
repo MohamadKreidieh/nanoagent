@@ -1,0 +1,7 @@
+{
+  "prompt": "belgrave mansions: what's newly broken in each flat since the current tenants moved in?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/009/.inspections/records.bin"
+  }
+}

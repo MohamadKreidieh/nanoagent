@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding you this from Ines, who does most of our morning counts: \"Something's off with the back to school stock. I keep coming up short on bits and I can't work out if it's me miscounting or things walking.\" Could you go through everything from the count on Monday 24 August to the one on 9 September and tell us what has genuinely disappeared? For each product, how many and which two counts it went missing between.",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/007/.backoffice/shop.bin"
+  }
+}

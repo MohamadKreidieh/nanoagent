@@ -1,0 +1,10 @@
+{
+  "prompt": "Hi, quick favor. I've had a messy few months with my Pinewood accounts and I want to make sure the gym and StreamNest really stopped taking money after I cancelled them. I also dropped my audiobook membership around the same time. The confirmation emails are all saved. Could you tell me which of them charged me after they should have stopped and what I'm owed from each?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/003/.bankfeed/feed.bin",
+    "Cancellations/Membership cancelled.eml": "use-cases/files/003/Cancellations/Membership cancelled.eml",
+    "Cancellations/Your BrightFit membership cancellation.eml": "use-cases/files/003/Cancellations/Your BrightFit membership cancellation.eml",
+    "Cancellations/Your StreamNest subscription has been cancelled.eml": "use-cases/files/003/Cancellations/Your StreamNest subscription has been cancelled.eml"
+  }
+}

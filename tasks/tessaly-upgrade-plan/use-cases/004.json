@@ -1,0 +1,9 @@
+{
+  "prompt": "Forwarding this from our service desk manager:\n\n\"Before we schedule any more Tessaly patching, I'd like to know, for every server we've got open vendor cases on, which build actually fixes everything we've reported and what known problems we'd be signing up for on it. Earliest build that does the job, please, I don't want to jump further than we have to.\"\n\nCould you put that together? The server list and the case export from Tessaly's portal are in this folder.",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    "servers.txt": "use-cases/files/004/servers.txt",
+    "support-cases.csv": "use-cases/files/004/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/004/.releases/session.bin"
+  }
+}

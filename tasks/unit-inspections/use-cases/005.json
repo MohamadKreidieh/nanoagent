@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, it's my first week covering Quayside Apartments while Megan is on leave, and the insurer has asked for a list of anything that's gone wrong in each flat since its tenant moved in. Could you go through the inspections and tell me where every flat stands?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/005/.inspections/records.bin"
+  }
+}

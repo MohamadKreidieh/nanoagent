@@ -1,0 +1,11 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-210372,2026-01-08,Closed,"Checked in a contract from Word and got two identical versions in the history",CRS-4549,DOC-TOR-01
+TS-210448,2026-01-19,Open,"PDF export jobs hang on the Linux box until we restart tessaly-export",CRS-4618,DOC-CHI-01
+TS-210913,2026-02-03,Open,"Duplicate versions after Office check-in, users in Atlanta keep deleting them",CRS-4549,DOC-ATL-01
+TS-211207,2026-02-17,Closed,"Search finds nothing for client names with an apostrophe like O'Neill",CRS-4596,DOC-NYC-02
+TS-211566,2026-03-04,Open,"Archive move to the new volume fails with 0x8007052E halfway through",CRS-4590,DOC-ATL-02
+TS-211790,2026-03-12,Open,"Archive job report shows the same document twice for anything with versions",CRS-4637,DOC-ATL-02
+TS-212034,2026-03-23,Closed,"Scheduled export to \\fs02\Records Dept fails, path has a space in it",CRS-4744,DOC-CHI-01
+TS-212318,2026-04-02,Open,"Archive moves between volumes fail with error 0x8007052E on the London server",CRS-4590,DOC-LDN-01
+TS-212655,2026-04-16,Open,"Out of office delegation never ends, approvals still go to the delegate weeks later",CRS-4712,DOC-DEN-01
+TS-213021,2026-05-06,Open,"Exported metadata CSV only has the first value of our multi-value Keywords field",CRS-4769,DOC-LDN-03

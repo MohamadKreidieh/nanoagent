@@ -1,0 +1,9 @@
+{
+  "prompt": "We've got a pile of open tickets with Tessaly about our document servers. For each server that has something open, what's the earliest build that fixes everything we've reported on it, and which of their known issues would we be walking into on that build? The inventory and my export of the support cases are in the folder.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    "servers.txt": "use-cases/files/001/servers.txt",
+    "support-cases.csv": "use-cases/files/001/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/001/.releases/session.bin"
+  }
+}

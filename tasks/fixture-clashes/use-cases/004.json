@@ -1,0 +1,7 @@
+{
+  "prompt": "I've had a parent on the phone saying the junior pitches are double-booked, and now I'm worried about the refs too. Could you go through the current fixture list on our league site and find every clash, and for each one tell me which published version caused it?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/004/.league/site.bin"
+  }
+}

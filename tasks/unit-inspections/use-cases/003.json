@@ -1,0 +1,7 @@
+{
+  "prompt": "Forwarding this from the owner of Fernhill House: \"Before I sign off next year's maintenance budget I'd like to know, for each flat, what has gone wrong since the current tenants moved in. I'm not paying for anything that was already broken when they arrived.\" Can you pull that together from the inspection reports so I can get back to them today?",
+  "verifier": "verifiers/verifier_003.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/003/.inspections/records.bin"
+  }
+}

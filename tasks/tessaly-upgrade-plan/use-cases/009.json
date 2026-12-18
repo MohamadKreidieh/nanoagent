@@ -1,0 +1,9 @@
+{
+  "prompt": "which tessaly build does each of our servers with an open case need, the lowest one that fixes all its bugs, and what known issues come with it? inventory and case export are here",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    "servers.txt": "use-cases/files/009/servers.txt",
+    "support-cases.csv": "use-cases/files/009/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/009/.releases/session.bin"
+  }
+}

@@ -1,0 +1,7 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-187240,2026-04-20,Open,"Archive job leaves behind every file whose name ends in a space, they never move",CRS-1466,"DOC-CLE-01, DOC-DAY-01, DOC-PIT-02"
+TS-187713,2026-05-11,Closed,"Same archive problem with trailing spaces, files stay on volume 1",CRS-1466,DOC-CLE-02
+TS-188152,2026-05-29,Open,"Steps due on the 31st escalate on the 30th, managers getting chased a day early",CRS-1503,"DOC-CMH-01, DOC-IND-01"
+TS-188694,2026-06-17,Open,"Export job stops with a blank error box when the folder has a record with no file attached",CRS-1489,DOC-TOL-01
+TS-189031,2026-07-08,Closed,"Export job dies with an empty error, folder has some metadata-only records",CRS-1489,DOC-PIT-01
+TS-189577,2026-08-03,Closed,"Workflow history shows times an hour off since the clocks changed",CRS-1527,DOC-CMH-01

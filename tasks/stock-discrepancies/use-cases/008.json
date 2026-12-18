@@ -1,0 +1,7 @@
+{
+  "prompt": "Garden shop, morning counts from 20 April to 7 May. Between frost, broken pots and Mill Lane borrowing half our stock, I've completely lost track. What's actually missing, how many, and between which counts?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/008/.backoffice/shop.bin"
+  }
+}

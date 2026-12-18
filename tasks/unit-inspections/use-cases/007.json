@@ -1,0 +1,7 @@
+{
+  "prompt": "The Albany Road landlord is flying over from Dublin next week and wants to walk round anything that's gone wrong in the flats since the people living there now moved in. Can you go through the inspections for 12, 14 and 16 and give me a list per flat?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/007/.inspections/records.bin"
+  }
+}

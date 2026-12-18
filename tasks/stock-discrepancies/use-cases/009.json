@@ -1,0 +1,7 @@
+{
+  "prompt": "It's been the busiest December we've ever had at the toy shop, and I've got a nasty feeling some of it has gone out under coats while we've been rushed off our feet. We've counted everything first thing every morning from the 1st, the latest was Thursday the 17th. Before I bring in a security tag system, could you tell me what's actually gone that the sales and everything else don't explain? I need the product, how many each time, and between which two counts.",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/009/.backoffice/shop.bin"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "prompt": "I run infrastructure for a regional healthcare group and we have fifteen Tessaly document servers spread across our sites. There's a backlog of support cases with Tessaly, and our patching committee wants one plan rather than a dozen separate requests. For each server that still has a case open, can you tell me the earliest build that fixes every bug we've raised on it, and which of Tessaly's known issues we'd be living with once it's on that build? I've put the inventory and the export from their support portal in this folder.",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    "servers.txt": "use-cases/files/010/servers.txt",
+    "support-cases.csv": "use-cases/files/010/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/010/.releases/session.bin"
+  }
+}

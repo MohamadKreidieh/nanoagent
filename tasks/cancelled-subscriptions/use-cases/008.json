@@ -1,0 +1,10 @@
+{
+  "prompt": "I did a big subscription purge over the summer: the ebook service, the dog's monthly treat box and my magazine. The magazine was a yearly subscription and they promised to send back part of what I paid, but I'm not sure it ever came. I also think the treat box people kept charging me, though I remember getting some money back from them at some point. I've kept all the confirmation emails. Could you go through my Sound Pacific accounts and work out what I'm still owed, company by company?",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/008/.bankfeed/feed.bin",
+    "Cancellations/Cancellation Confirmation.eml": "use-cases/files/008/Cancellations/Cancellation Confirmation.eml",
+    "Cancellations/Kindling Unlimited cancellation.eml": "use-cases/files/008/Cancellations/Kindling Unlimited cancellation.eml",
+    "Cancellations/We'll miss Mochi!.eml": "use-cases/files/008/Cancellations/We'll miss Mochi!.eml"
+  }
+}

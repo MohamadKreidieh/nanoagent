@@ -1,0 +1,9 @@
+DOC-ADL-01   build 5.4.30   Ubuntu Server 22.04 LTS      PostgreSQL 15         modules: Capture, OCR                      update service: connected       archive volumes: 2   sign-in: SAML
+DOC-ADL-02   build 5.4.31   Ubuntu Server 22.04 LTS      PostgreSQL 15         modules: Export                            update service: connected       archive volumes: 1   sign-in: SAML
+DOC-CBR-01   build 6.2.24   Red Hat Enterprise Linux 9   PostgreSQL 16         modules: Capture, Export                   update service: connected       archive volumes: 2   sign-in: SAML
+DOC-DRW-01   build 5.4.29   Red Hat Enterprise Linux 8   PostgreSQL 15         modules: Capture                           update service: not connected   archive volumes: 1   sign-in: SAML
+DOC-HBA-01   build 6.2.26   Ubuntu Server 24.04 LTS      PostgreSQL 16         modules: Export, OCR                       update service: connected       archive volumes: 4   sign-in: SAML
+DOC-MEL-01   build 6.2.27   Ubuntu Server 24.04 LTS      PostgreSQL 16         modules: Capture, OCR                      update service: connected       archive volumes: 2   sign-in: SAML
+DOC-MEL-02   build 6.2.22   Red Hat Enterprise Linux 9   PostgreSQL 16         modules: Archive, Export                   update service: connected       archive volumes: 4   sign-in: SAML
+DOC-PER-01   build 6.2.28   Ubuntu Server 24.04 LTS      PostgreSQL 16         modules: OCR                               update service: not connected   archive volumes: 1   sign-in: local
+DOC-SYD-01   build 6.2.25   Red Hat Enterprise Linux 9   PostgreSQL 16         modules: Capture, Export, OCR              update service: connected       archive volumes: 3   sign-in: SAML

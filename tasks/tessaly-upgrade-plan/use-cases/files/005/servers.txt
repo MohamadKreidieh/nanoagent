@@ -1,0 +1,8 @@
+DOC-BNE-01   build 6.2.12   Windows Server 2022          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 2   sign-in: local
+DOC-BNE-02   build 6.2.15   Windows Server 2022          SQL Server 2022       modules: Archive, Export                   update service: not connected   archive volumes: 2   sign-in: local
+DOC-CDG-01   build 6.2.14   Windows Server 2022          SQL Server 2019       modules: OCR, Workflow                     update service: not connected   archive volumes: 1   sign-in: SAML
+DOC-DEL-01   build 5.4.22   Windows Server 2019          SQL Server 2019       modules: Archive, Export                   update service: not connected   archive volumes: 3   sign-in: local
+DOC-DEL-02   build 5.4.24   Windows Server 2019          SQL Server 2019       modules: Export                            update service: connected       archive volumes: 1   sign-in: local
+DOC-GVA-01   build 6.2.18   Windows Server 2025          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 1   sign-in: local
+DOC-KUL-01   build 5.4.25   Windows Server 2019          SQL Server 2019       modules: OCR                               update service: connected       archive volumes: 1   sign-in: local
+DOC-MEX-01   build 6.2.10   Windows Server 2022          SQL Server 2019       modules: Archive, Export, OCR              update service: connected       archive volumes: 3   sign-in: local

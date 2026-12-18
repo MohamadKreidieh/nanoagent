@@ -1,0 +1,7 @@
+{
+  "prompt": "I'm looking after a pet shop for a couple of weeks while the owner is away, and I want to be able to say hand on heart that nothing has gone missing on my watch. We've counted every morning from Wednesday 10 June to the 24th. Has anything disappeared that the records don't account for? If so, what, how many, and between which counts?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/010/.backoffice/shop.bin"
+  }
+}

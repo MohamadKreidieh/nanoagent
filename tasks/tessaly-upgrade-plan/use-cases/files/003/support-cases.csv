@@ -1,0 +1,10 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-402215,2026-06-02,Closed,"Big export packages over 4 GB won't open in Windows Explorer, says the folder is invalid",CRS-6241,DOC-VIE-01
+TS-402630,2026-06-18,Open,"Export packages over 4 GB reported as damaged when legal opens them",CRS-6241,DOC-AMS-01
+TS-403078,2026-07-07,Open,"OCR on two-column bank statements mashes the columns together",CRS-6252,DOC-AMS-02
+TS-403411,2026-07-20,Open,"Same 4 GB export problem here, discovery packages fail to open in 7-Zip's older version",CRS-6241,DOC-BER-01
+TS-403902,2026-08-05,Open,"OCR skips the landscape pages in scanned PDFs, they come out with no text",CRS-6266,DOC-BER-01
+TS-404356,2026-08-24,Closed,"Exports to email lose the annotations even with Include annotations ticked",CRS-6199,DOC-SAO-01
+TS-404781,2026-09-10,Open,"Archive volume list shows free space as a huge byte count, hard to read",CRS-6271,DOC-BER-02
+TS-405204,2026-09-28,Open,"Export jobs we cancel show up as Completed in the export history",CRS-6288,DOC-JNB-01
+TS-405637,2026-10-15,Open,"Export now button greyed out after the nightly scheduled export runs",CRS-6294,DOC-DXB-01

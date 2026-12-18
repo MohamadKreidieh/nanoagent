@@ -1,0 +1,11 @@
+{
+  "prompt": "Pretty sure Reelhouse kept billing me after I cancelled, and now I'm paranoid about the others too. All my cancellation emails are saved. Which of my cancelled subscriptions charged me when they shouldn't have, and how much do I ask each one for?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/002/.bankfeed/feed.bin",
+    "Cancellations/Cloudvault plan cancellation.eml": "use-cases/files/002/Cancellations/Cloudvault plan cancellation.eml",
+    "Cancellations/Digital subscription cancellation confirmation.eml": "use-cases/files/002/Cancellations/Digital subscription cancellation confirmation.eml",
+    "Cancellations/We've cancelled your membership.eml": "use-cases/files/002/Cancellations/We've cancelled your membership.eml",
+    "Cancellations/Your Boxfresh plan is cancelled.eml": "use-cases/files/002/Cancellations/Your Boxfresh plan is cancelled.eml"
+  }
+}

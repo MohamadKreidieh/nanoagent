@@ -1,0 +1,7 @@
+{
+  "prompt": "Hi, it's been a horrible winter here. Riverside Park flooded, Millbank got a cup run, we lost a referee to a job move, and the office has republished the fixtures every time anything changed. Before we restart on the 24th, could you look at the latest list on the league site and tell me which pitches are double-booked and which refs can't make all their games? For each one I need to know which update caused it, so the office knows what to undo.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/001/.league/site.bin"
+  }
+}

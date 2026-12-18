@@ -1,0 +1,10 @@
+DOC-BRU-01   build 6.2.15   Windows Server 2022          Oracle Database 19c   modules: Redaction, Workflow               update service: connected       archive volumes: 1   sign-in: SAML
+DOC-BRU-02   build 6.2.17   Windows Server 2022          Oracle Database 19c   modules: Export, Redaction                 update service: connected       archive volumes: 1   sign-in: SAML
+DOC-DUB-01   build 5.4.23   Windows Server 2019          Oracle Database 19c   modules: Export, Workflow                  update service: not connected   archive volumes: 2   sign-in: SAML
+DOC-DUB-02   build 5.4.24   Windows Server 2019          Oracle Database 19c   modules: Redaction                         update service: not connected   archive volumes: 1   sign-in: SAML
+DOC-EDI-01   build 6.2.13   Windows Server 2022          Oracle Database 19c   modules: Export, Workflow                  update service: connected       archive volumes: 2   sign-in: SAML
+DOC-LUX-01   build 6.2.19   Windows Server 2025          Oracle Database 19c   modules: Redaction, Workflow               update service: connected       archive volumes: 1   sign-in: SAML
+DOC-LUX-02   build 5.4.22   Windows Server 2019          Oracle Database 19c   modules: Workflow                          update service: connected       archive volumes: 1   sign-in: SAML
+DOC-MAN-01   build 6.2.16   Windows Server 2022          Oracle Database 19c   modules: Export, Redaction, Workflow       update service: not connected   archive volumes: 2   sign-in: SAML
+DOC-PAR-02   build 6.2.18   Windows Server 2022          Oracle Database 19c   modules: Workflow                          update service: connected       archive volumes: 1   sign-in: SAML
+DOC-ROT-01   build 6.2.20   Windows Server 2025          Oracle Database 19c   modules: Export, Redaction                 update service: connected       archive volumes: 2   sign-in: SAML

@@ -1,0 +1,7 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-550812,2026-02-12,Open,"Matter intake form won't submit, the client lookup has too many entries",CRS-9381,"DOC-BRU-01, DOC-DUB-01, DOC-EDI-01"
+TS-551034,2026-02-26,Closed,"PDF/A export fails on exhibits that have transparent logos",CRS-9410,DOC-BRU-02
+TS-551560,2026-03-19,Open,"Page range redaction misses the last page of the range, we caught it on a privileged bundle",CRS-9372,"DOC-BRU-01, DOC-DUB-02"
+TS-552207,2026-04-23,Open,"Tasks assigned to a group don't appear in the workflow monitor, only tasks assigned to a person",CRS-9447,"DOC-LUX-01, DOC-LUX-02"
+TS-552689,2026-05-20,Open,"Same PDF/A export failure on the Manchester server, it's the transparent image in our letterhead",CRS-9410,DOC-MAN-01
+TS-553150,2026-06-11,Closed,"Approvals still go to the old partner after a matter folder changes owner",CRS-9452,DOC-PAR-02

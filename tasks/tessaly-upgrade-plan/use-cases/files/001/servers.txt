@@ -1,0 +1,11 @@
+DOC-ATL-01   build 6.2.11   Windows Server 2022          SQL Server 2019       modules: Export, OCR, Workflow             update service: connected       archive volumes: 2   sign-in: local
+DOC-ATL-02   build 6.2.13   Windows Server 2022          SQL Server 2019       modules: Archive, Export                   update service: connected       archive volumes: 3   sign-in: local
+DOC-BOS-01   build 6.2.12   Windows Server 2022          SQL Server 2022       modules: Workflow                          update service: connected       archive volumes: 1   sign-in: local
+DOC-CHI-01   build 6.2.13   Red Hat Enterprise Linux 9   PostgreSQL 16         modules: Export, OCR                       update service: not connected   archive volumes: 1   sign-in: local
+DOC-DEN-01   build 6.2.15   Windows Server 2025          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 2   sign-in: local
+DOC-FRA-02   build 6.2.17   Windows Server 2025          SQL Server 2022       modules: OCR, Workflow                     update service: connected       archive volumes: 1   sign-in: local
+DOC-LDN-01   build 5.4.21   Windows Server 2019          SQL Server 2019       modules: Archive, Export, OCR              update service: not connected   archive volumes: 2   sign-in: local
+DOC-LDN-03   build 5.4.23   Windows Server 2019          SQL Server 2019       modules: Archive, Export                   update service: not connected   archive volumes: 1   sign-in: local
+DOC-MAD-01   build 5.4.24   Windows Server 2022          SQL Server 2019       modules: Workflow                          update service: connected       archive volumes: 2   sign-in: local
+DOC-NYC-02   build 6.2.16   Windows Server 2022          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 2   sign-in: local
+DOC-TOR-01   build 6.2.14   Windows Server 2022          SQL Server 2019       modules: Archive, Export, OCR              update service: connected       archive volumes: 2   sign-in: local

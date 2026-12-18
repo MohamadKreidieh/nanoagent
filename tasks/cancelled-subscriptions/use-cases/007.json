@@ -1,0 +1,10 @@
+{
+  "prompt": "So I signed up for a free trial of a language app, cancelled it after a few days, and now I'm pretty sure they charged me for a whole year anyway. While you're at it, check my old gym and the coffee subscription too, I quit both of those a while back. The confirmation emails are saved. Who owes me money and how much?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/007/.bankfeed/feed.bin",
+    "Cancellations/Membership Cancellation Notice.eml": "use-cases/files/007/Cancellations/Membership Cancellation Notice.eml",
+    "Cancellations/Your Brewcrate subscription is cancelled.eml": "use-cases/files/007/Cancellations/Your Brewcrate subscription is cancelled.eml",
+    "Cancellations/Your trial has been cancelled.eml": "use-cases/files/007/Cancellations/Your trial has been cancelled.eml"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "I've got a horrible feeling things are walking out of the shop. We've counted the stock every morning since Monday the 2nd of November, and the latest count was on the 19th. Could you go through our records and tell me which products have actually gone missing, how many, and between which two counts? I don't want to start pointing fingers over something that turns out to be a sale or a breakage.",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/001/.backoffice/shop.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "Quick one. The office has put out a new fixture list every few days since New Year and I've lost track. What clashes are in the current one, and which version did each come from?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/005/.league/site.bin"
+  }
+}

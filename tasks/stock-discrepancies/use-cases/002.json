@@ -1,0 +1,7 @@
+{
+  "prompt": "Can you check our stock counts from 12 to 25 October and tell me what has gone missing? I need each item, how many, and between which two counts.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/002/.backoffice/shop.bin"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "prompt": "We're doing the year-end review for Holloway Yard. Carmen and Pau from 2A moved out in May and we still haven't settled their deposit, but I need the whole building, not just them. For every flat, what new problems have turned up since the tenant moved in?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/004/.inspections/records.bin"
+  }
+}

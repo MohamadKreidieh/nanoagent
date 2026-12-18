@@ -1,0 +1,9 @@
+{
+  "prompt": "Our change advisory board wants an upgrade plan for the Tessaly document servers before the next maintenance window. Going by the support cases we still have open with Tessaly, can you work out, server by server, the earliest build that fixes every bug we've reported on it, and which known issues that build would leave us with? The inventory and the case export from their support portal are both here.",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    "servers.txt": "use-cases/files/002/servers.txt",
+    "support-cases.csv": "use-cases/files/002/support-cases.csv",
+    ".releases/session.bin": "use-cases/files/002/.releases/session.bin"
+  }
+}

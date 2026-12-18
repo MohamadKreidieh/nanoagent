@@ -1,0 +1,12 @@
+DOC-AMS-01   build 6.2.24   Windows Server 2022          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 1   sign-in: local
+DOC-AMS-02   build 6.2.26   Windows Server 2022          SQL Server 2022       modules: OCR, Workflow                     update service: not connected   archive volumes: 2   sign-in: local
+DOC-ATL-03   build 6.2.25   Windows Server 2022          SQL Server 2019       modules: Archive, Workflow                 update service: not connected   archive volumes: 2   sign-in: local
+DOC-BER-01   build 5.4.28   Windows Server 2019          SQL Server 2019       modules: Export, OCR                       update service: not connected   archive volumes: 1   sign-in: local
+DOC-BER-02   build 5.4.29   Windows Server 2019          SQL Server 2019       modules: Archive, OCR                      update service: connected       archive volumes: 3   sign-in: local
+DOC-CPH-01   build 6.2.27   Windows Server 2022          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 1   sign-in: local
+DOC-DXB-01   build 6.2.30   Windows Server 2025          SQL Server 2022       modules: Export                            update service: connected       archive volumes: 1   sign-in: local
+DOC-JNB-01   build 5.4.30   Windows Server 2022          SQL Server 2019       modules: Export                            update service: not connected   archive volumes: 2   sign-in: local
+DOC-SAO-01   build 6.2.22   Windows Server 2022          SQL Server 2019       modules: Export, OCR                       update service: connected       archive volumes: 2   sign-in: local
+DOC-SFO-01   build 6.2.29   Ubuntu Server 22.04 LTS      PostgreSQL 15         modules: Export                            update service: connected       archive volumes: 1   sign-in: local
+DOC-VIE-01   build 5.4.27   Windows Server 2022          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 1   sign-in: local
+DOC-ZRH-01   build 6.2.32   Windows Server 2025          SQL Server 2022       modules: Export, Workflow                  update service: connected       archive volumes: 1   sign-in: local

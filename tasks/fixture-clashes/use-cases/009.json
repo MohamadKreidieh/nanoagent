@@ -1,0 +1,7 @@
+{
+  "prompt": "Got this from the Whinmoor Social secretary this morning: \"Your fixture list is a mess again. Has anyone actually checked it?\" Fair point. Could you check the latest list on the league site for any double-booked pitch and any referee who can't do all their games, and tell me which update caused each one so I can put it right before Sunday?",
+  "verifier": "verifiers/verifier_009.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/009/.league/site.bin"
+  }
+}

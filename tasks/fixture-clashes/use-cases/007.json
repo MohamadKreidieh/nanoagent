@@ -1,0 +1,7 @@
+{
+  "prompt": "I've got a feeling some of our referees have ended up with games they can't actually make. Could you go through the current fixture list, check the pitches while you're at it, and tell me what's wrong and which version of the list caused each problem?",
+  "verifier": "verifiers/verifier_007.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/007/.league/site.bin"
+  }
+}

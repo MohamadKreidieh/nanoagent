@@ -1,0 +1,10 @@
+{
+  "prompt": "I called PeakForm on May 14, 2026 to cancel my gym membership and the guy on the phone said it would end at the end of May. I never got an email from them, but I did save the emails from the other stuff I cancelled, including that yoga app I only signed up for as a free trial. Now I'm seeing charges I don't recognize on my Bluewater account. Can you figure out who charged me after they should have stopped and how much I should get back from each?",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/005/.bankfeed/feed.bin",
+    "Cancellations/Cloudvault plan cancellation.eml": "use-cases/files/005/Cancellations/Cloudvault plan cancellation.eml",
+    "Cancellations/We've cancelled your membership.eml": "use-cases/files/005/Cancellations/We've cancelled your membership.eml",
+    "Cancellations/Your free trial has been cancelled.eml": "use-cases/files/005/Cancellations/Your free trial has been cancelled.eml"
+  }
+}

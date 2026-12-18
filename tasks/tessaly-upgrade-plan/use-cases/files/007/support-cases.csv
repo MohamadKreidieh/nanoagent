@@ -1,0 +1,8 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-841207,2026-05-19,Open,"Scan drop folders stop importing after a few thousand files, restarting Capture fixes it for a day or two",CRS-8166,"DOC-ADL-01, DOC-CBR-01, DOC-DRW-01"
+TS-841655,2026-06-03,Open,"OCR worker restarts after every single job on the new 48-core Perth host",CRS-8204,DOC-PER-01
+TS-842090,2026-06-16,Open,"NFS archive volumes show Unavailable after every reboot of the Melbourne host until we remount",CRS-8187,DOC-MEL-02
+TS-842518,2026-07-07,Closed,"Euro amounts on supplier invoices come out of OCR without the euro sign",CRS-8212,DOC-HBA-01
+TS-843302,2026-08-18,Open,"Batch Review never shows the last page of our 600-page batches",CRS-8231,DOC-MEL-01
+TS-843771,2026-09-02,Closed,"S3 export to the backup bucket fails, the bucket name has dots in it",CRS-8250,DOC-HBA-01
+TS-844129,2026-09-15,Open,"Same S3 export failure in Sydney, our bucket is tessaly.exports.syd",CRS-8250,DOC-SYD-01

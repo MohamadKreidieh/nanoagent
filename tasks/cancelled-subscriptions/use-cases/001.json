@@ -1,0 +1,10 @@
+{
+  "prompt": "I've been cleaning up my subscriptions this year and I'm pretty sure a couple of them didn't actually stop. I cancelled the meal kit in February, the gym in March and StreamNest in April, and I saved every confirmation email they sent me. My Harborline accounts are hooked up to my budgeting app. Can you go through it and tell me which ones kept charging me after they should have stopped, and how much I should ask each of them to give back?",
+  "verifier": "verifiers/verifier_001.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/001/.bankfeed/feed.bin",
+    "Cancellations/Cancellation confirmed - HC-552190.eml": "use-cases/files/001/Cancellations/Cancellation confirmed - HC-552190.eml",
+    "Cancellations/Your BrightFit membership cancellation.eml": "use-cases/files/001/Cancellations/Your BrightFit membership cancellation.eml",
+    "Cancellations/Your StreamNest subscription has been cancelled.eml": "use-cases/files/001/Cancellations/Your StreamNest subscription has been cancelled.eml"
+  }
+}

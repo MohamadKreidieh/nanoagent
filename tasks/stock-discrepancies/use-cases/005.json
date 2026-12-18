@@ -1,0 +1,7 @@
+{
+  "prompt": "Small shop, just started doing a stock count first thing every day, 30 November to 13 December so far. Is anything disappearing? If so what, how many, and between which counts.",
+  "verifier": "verifiers/verifier_005.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/005/.backoffice/shop.bin"
+  }
+}

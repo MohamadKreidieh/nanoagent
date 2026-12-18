@@ -1,0 +1,7 @@
+{
+  "prompt": "Need a quick rundown for Ashby Mews: any new problems in each flat since the tenants moved in?",
+  "verifier": "verifiers/verifier_002.py",
+  "files": {
+    ".inspections/records.bin": "use-cases/files/002/.inspections/records.bin"
+  }
+}

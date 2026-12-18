@@ -1,0 +1,7 @@
+{
+  "prompt": "Penhallow fixtures: any clashes in the current list, and which version brought each one in?",
+  "verifier": "verifiers/verifier_010.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/010/.league/site.bin"
+  }
+}

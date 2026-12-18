@@ -1,0 +1,7 @@
+{
+  "prompt": "Our area manager wants to know about shrinkage before the October stocktake, so I need to get my head round it first. We've done a stock count every morning at the shop since Monday the 14th of September, and the last one was on the 30th. What has gone missing that we can't put down to sales, breakages or anything else we've logged? For each item, how many and between which two counts, please.",
+  "verifier": "verifiers/verifier_006.py",
+  "files": {
+    ".backoffice/shop.bin": "use-cases/files/006/.backoffice/shop.bin"
+  }
+}

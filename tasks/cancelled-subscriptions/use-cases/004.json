@@ -1,0 +1,11 @@
+{
+  "prompt": "Over the winter I cancelled a bunch of things: the newspaper, the meal kit, and both of my cloud storage plans, which were annual, so they said they'd refund the unused part. I honestly have no idea if those refunds ever showed up, and I think the paper kept charging me for a while too. Everything goes through my Coastal Trust checking and credit card, and I kept the cancellation emails. What do I still need to claim back, and from whom?",
+  "verifier": "verifiers/verifier_004.py",
+  "files": {
+    ".bankfeed/feed.bin": "use-cases/files/004/.bankfeed/feed.bin",
+    "Cancellations/Cancellation confirmed - HC-610447.eml": "use-cases/files/004/Cancellations/Cancellation confirmed - HC-610447.eml",
+    "Cancellations/Cloudvault plan cancellation.eml": "use-cases/files/004/Cancellations/Cloudvault plan cancellation.eml",
+    "Cancellations/Your Skyloft storage plan has been cancelled.eml": "use-cases/files/004/Cancellations/Your Skyloft storage plan has been cancelled.eml",
+    "Cancellations/Your subscription has been cancelled.eml": "use-cases/files/004/Cancellations/Your subscription has been cancelled.eml"
+  }
+}

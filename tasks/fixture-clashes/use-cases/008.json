@@ -1,0 +1,7 @@
+{
+  "prompt": "Could you go through the newest Dovebrook fixtures and list every clash, with the version of the list that caused it? The committee would rather undo the bad changes than patch over them.",
+  "verifier": "verifiers/verifier_008.py",
+  "files": {
+    ".league/site.bin": "use-cases/files/008/.league/site.bin"
+  }
+}

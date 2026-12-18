@@ -1,0 +1,10 @@
+Case,Opened,Status,Summary,Linked defect,Servers
+TS-510942,2026-07-06,Open,"OCR worker won't start after every patch, permission denied on /var/lib/tessaly/ocr",CRS-7120,DOC-STO-01
+TS-511385,2026-07-22,Closed,"Whole site down after the SQL cluster failed over, had to restart the app service",CRS-7092,DOC-CHI-03
+TS-511820,2026-08-10,Open,"Metadata CSV exports show question marks instead of accented names, same on all three servers",CRS-7112,"DOC-HEL-01, DOC-OSL-01, DOC-YVR-01"
+TS-512264,2026-09-03,Closed,"Exports to the \\nas01\Board Packs share fail, the path has a space",CRS-7171,DOC-LIS-01
+TS-512719,2026-09-29,Open,"Approval form dates show a day early for the Barcelona reviewers",CRS-7148,DOC-BCN-01
+TS-513150,2026-10-19,Open,"Can't take an archive volume offline while anyone has a document from it open",CRS-7186,DOC-AKL-01
+TS-513604,2026-11-12,Closed,"Delegated approvals show up for both me and my delegate",CRS-7193,DOC-PRG-01
+TS-514077,2026-12-01,Open,"Archive policy on Last opened date archived files people opened last week",CRS-7205,DOC-SEL-01
+TS-514430,2026-12-14,Open,"OCR leaves the euro sign out of every invoice total",CRS-7199,DOC-MNL-01
